@@ -2,7 +2,8 @@
 
 Built on [mathieucroset](https://github.com/mathieucroset)'s
 [herdr-pokemon-agents](https://github.com/mathieucroset/herdr-pokemon-agents): the strip, the sprites
-and the picker are his work. This version adds faces in the sidebar and cries when your agents need you.
+and the picker are his work. This version adds faces in the sidebar, cries when your agents need you, Poke Ball entrances and
+scenery from the games behind the strip.
 
 ![Pokemon agents plus](preview.png)
 
@@ -17,6 +18,12 @@ choose which Pokemon it is. On top of that:
 - **Cries.** When an agent needs you, its Pokemon cries. When one finishes while you're looking
   elsewhere, you hear a softer, higher chirp of the same cry. You soon learn who's calling.
   Pikachu and Eevee use their voiced cries ("Pika!", "Vee!") rather than the original 1996 ones.
+  Right-click a Pokemon to switch every cry between Let's Go's (the default) and Showdown's.
+- **Poke Ball entrances.** A new agent's Pokemon drops in inside a Poke Ball, wobbles, and pops
+  out, with the games' throw, shake and open sounds.
+- **Scenery.** Behind the strip runs a route from one of the games, from Red/Blue to Emerald
+  (ten routes across seven games), dimmed so the Pokemon stand out. It shuffles to a new one every
+  20 minutes; right-click a Pokemon to pick a game or turn it off.
 
 ![The agents list while they work: each face looks determined](sidebar.png)
 ![When an agent finishes, its face turns happy](sidebar-done.png)
@@ -66,7 +73,11 @@ into `~/.config/herdr-app/data/pokemon-agents/` and keeps it there:
 
 - walking sprites and portraits from PMDCollab's SpriteCollab, on raw.githubusercontent.com
 - menu icons from PokeAPI's sprites, on raw.githubusercontent.com
-- cries, as MP3s, from play.pokemonshowdown.com
+- cries: Let's Go's from PokeAPI's cries (raw.githubusercontent.com), Showdown's from
+  play.pokemonshowdown.com
+- the Poke Ball, PokeAPI's item icon; its throw, shake and open sounds from two fan projects that
+  ship Pokemon Essentials' sound effects (media.githubusercontent.com, pinned to a commit)
+- scenery: a route map from [VGMaps](https://www.vgmaps.com), one per scene as it's first shown
 
 It runs `curl`, ImageMagick and ffmpeg on your machine, and sends nothing anywhere.
 
@@ -80,7 +91,13 @@ listens. A layout with just the sidebar list shows the faces but stays quiet.
 - Sprites and portraits: [PMD SpriteCollab](https://github.com/PMDCollab/SpriteCollab) by the
   PMDCollab artists, CC BY-NC 4.0 (each sprite's credits are in their repo).
 - Menu icons: [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
-- Cries: [Pokemon Showdown](https://pokemonshowdown.com)'s audio files.
+- Cries: [PokeAPI/cries](https://github.com/PokeAPI/cries) and
+  [Pokemon Showdown](https://pokemonshowdown.com)'s audio files.
+- Scenery: route maps from [VGMaps](https://www.vgmaps.com), by their mappers (the Gold/Silver,
+  Crystal and Yellow maps are Daniel Chaviers'). The mod cuts a band from each.
+- Poke Ball sounds: Pokemon Essentials' effects, via
+  [pokemon-southern-cross](https://github.com/gabebartolo-spec/pokemon-southern-cross) and
+  [Pokemon-Godot-Essentials](https://github.com/Kurokamori/Pokemon-Godot-Essentials).
 - `mods/pokemon-agents-list` is Herdr's own agents list with the portraits added. Herdr's mods are
   Apache-2.0; the licence is in that folder.
 - Pokémon and all related names are trademarks of Nintendo, Creatures and GAME FREAK. This is an

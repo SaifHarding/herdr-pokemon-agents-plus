@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.3.0 (2026-11-11)
+
+### New
+- Scenery. A band of a real route sits behind the strip, from one of the games Red/Blue to Emerald:
+  Red/Blue Route 3, Yellow Route 3, Gold/Silver Route 38, Crystal Route 29, Ruby/Sapphire Routes
+  103 and 116, FireRed/LeafGreen Routes 3 and 22, Emerald Routes 117 and 118. It's drawn at the
+  games' pixel scale and dimmed under the theme's chrome, so the Pokemon stay easy to see; a small
+  label in the corner names it. By default it shuffles to a new scene every 20 minutes; the
+  picker's new Scene row picks one game, or turns it off. Name tags sit on a pill over a scene.
+- Poke Ball entrance. An agent's Pokemon arrives in a Poke Ball: it drops in, wobbles until the
+  sprite is ready, then pops open with a flash and the Pokemon grows out of it. For an agent started
+  while Herdr runs, with the games' throw, shake and open sounds, then its cry; agents already
+  running when Herdr starts arrive quietly.
+- Cry sets. The picker's Cries row switches every Pokemon between Let's Go's cries (the default,
+  from PokeAPI's cries) and Pokemon Showdown's, and plays a preview.
+- Name tags show an agent terminal's `support` or `fix` label when it has one
+  (`hc label t3 support=1234`).
+
+### Changed
+- Cries are softened: a touch higher, rumble and harsh highs cut, all at the same quiet loudness,
+  since the games' cries are loud and some are startling. The done chirp is a little louder (70 %).
+- The picker is 620 px tall, for the Scene row.
+
 ## v0.2.0 (2026-11-06): Pokemon agents plus, by SaifHarding on mathieucroset's original
 
 ### New

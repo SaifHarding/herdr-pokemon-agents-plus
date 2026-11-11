@@ -2,8 +2,8 @@
 
 Built on [mathieucroset](https://github.com/mathieucroset)'s
 [herdr-pokemon-agents](https://github.com/mathieucroset/herdr-pokemon-agents),
-whose strip, sprites and picker these are; this version adds the sidebar faces
-and the cries. A strip along the bottom of the Herdr window where every agent
+whose strip, sprites and picker these are; this version adds the sidebar faces,
+the cries, Poké Ball entrances and scenery from the games. A strip along the bottom of the Herdr window where every agent
 is a pixel-art Pokemon from the first 151. Working agents walk back and forth,
 idle ones stroll and fall asleep after a while, a blocked agent stops and
 shows a pulsing "!", and a finished one shows a "✓". Click a Pokemon to jump
@@ -18,7 +18,15 @@ agent needs you.
 - **One strip, 112 px tall**, full width, at the bottom of the window's main
   column (above the status bar in the default layout). Background is the
   theme's `chrome`. A 1 px `border` line runs across it 20 px above the
-  bottom: the ground.
+  bottom: the ground (only when the scenery is off).
+- **Scenery** behind everything: a band of a game's route map, 2× nearest-
+  neighbour (one map pixel is 2×2), its foot on the strip's foot, repeated
+  to 3840 px wide (the band, then mirrored, and again), saturation 85 %.
+  Over it lies the theme's `chrome` at 50 % opacity, and a stepped fade
+  (6 px rows of `chrome` at 0.8, 0.55, 0.3, 0.12) at the scene's top edge.
+  A 9.5 px `muted` label at top-left, 0.85 opacity, says
+  `<game> · <route>` ("Emerald · Route 117"). Name tags then sit on a pill
+  of `chrome` at `d9` alpha, radius 9, text in `foreground`.
 - **One Pokemon per agent**, standing on the ground line in a 128 px wide
   column. Sprites come from PMD SpriteCollab sheets, pixel-doubled (2×) with
   nearest-neighbour scaling; Pokemon whose walk frame is taller than 64 px
@@ -41,8 +49,12 @@ agent needs you.
   start shows up here as a Pokemon."
 - **No ImageMagick**: Poké Balls stay, and a note at the top right says
   "Install ImageMagick (magick) to see the Pokemon".
-- **The picker** (dialog, 640×560): title "Choose a Pokemon" (15 px
-  semibold), a line "for <tag> · now <Pokemon>", a search input with an
+- **The picker** (dialog, 640×620): title "Choose a Pokemon" (15 px
+  semibold), a line "for <tag> · now <Pokemon>", a **Cries** row (a
+  segmented toggle, Let's Go | Showdown, and a hint), a **Scene** row
+  (wrapping chips: Shuffle, Red/Blue, Yellow, Gold/Silver, Crystal,
+  Ruby/Sapphire, FireRed/LeafGreen, Emerald, Off; the chosen one `selected`
+  with a `border`), a search input with an
   `accent` border, then a scrolling grid of all 151 in Pokédex order: 92×96
   cells with the Gen VII menu icon (80×60), `#025` in `dim` and the name.
   The current pick has an `accent` border and `selected` background.
@@ -87,6 +99,23 @@ agent needs you.
   the strip starts, at most one sound per 1.5 s. Herdr's own sounds still
   play unless `settings.json` points `sounds.blocked` / `sounds.done` at
   `mods/pokemon-agents/silent.mp3` (eight empty MPEG-1 Layer III frames).
+- **Entrance**: a Pokemon that appears comes in a Poké Ball (60×60, the
+  PokeAPI item icon at 2×). Several arriving together come 220 ms apart.
+  The ball falls in on a spring (700 ms), then wobbles — rest 600 ms, rock
+  one way (tilted −9°, −18°, −9°), rest, rock the other (9°, 18°, 9°), rest
+  300 ms — for at least 1.3 s and until the sprite is ready, then opens
+  between rocks: lid tipped back, a white flash and six ✦ sparks from its
+  mouth, the Pokemon growing from 15 % at the mouth to full size over
+  380 ms while the ball hops up and fades. Sounds (agents that appear
+  more than 5 s after the strip starts only): throw on the drop, a click on
+  each rock, the open sound, and the cry 350 ms after it.
+- **Scenery**: shared `"pokemon-agents.scene"`: `"shuffle"` (default) shows
+  scene ⌊now / 20 min⌋ mod 10 of all ten; a game id shows that game's
+  scenes in turn the same way; `"off"` shows none. A Scene chip sets it,
+  for every copy at once.
+- **Cries**: shared `"pokemon-agents.cries"`, `"letsgo"` (default) or
+  `"showdown"`; a Cries chip sets it and plays the agent's Pokemon in that
+  set as a preview.
 - **New agents** get a Pokemon from a hash of their pane id, skipping ones
   already on screen, and that pick is saved at once so it never shifts.
 - **Key** (optional, `keys.json`): `alt-shift-p` → `pokemon-agents.pick`
@@ -134,16 +163,34 @@ agent needs you.
     doesn't exist. `have.json` lists the ones fetched and marks it done. The
     strip shares them as `setShared("pokemon-agents.portraits", { <dex no>: [faces] })`,
     and `"pokemon-agents.icons": true` once the menu icons are in.
-  - Cries: `https://play.pokemonshowdown.com/audio/cries/<name>.mp3`, the name
+  - Cries: Let's Go (default) `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/<id>.ogg`,
+    made MP3 with ffmpeg; Showdown `https://play.pokemonshowdown.com/audio/cries/<name>.mp3`, the name
     lower case with ♀/♂ as f/m and everything but a–z and 0–9 dropped
-    (`nidoranf`, `mrmime`, `farfetchd`); the chirp is `<id>-done.mp3` beside it.
+    (`nidoranf`, `mrmime`, `farfetchd`). In both, Pikachu and Eevee use
+    Showdown's `pikachu-starter` / `eevee-starter`. Each is softened with
+    `aresample=44100,asetrate=46746,aresample=44100,highpass=f=150,lowpass=f=3200,acompressor=threshold=0.125:ratio=4:attack=5:release=150,loudnorm=I=-21:TP=-6:LRA=6,aresample=44100,afade=t=in:d=0.05,areverse,afade=t=in:d=0.3,areverse`;
+    the chirp is the soft cry through `asetrate=57330 … volume=0.7, afade out`.
+  - Poké Ball: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png`
+    at 2×, tilted with `-filter point -distort SRT` for the wobble frames;
+    the open ball is the lid rotated back on its hinge over a glow.
+    Sounds: Pokémon Essentials' `Battle throw.ogg`, `Battle ball shake.ogg`
+    and `Battle recall.ogg` from the commits pinned in `sprites.js`
+    (`GAME_SFX_FROM`), loudness-matched to MP3; synthesized with ffmpeg if
+    none download; your own `throw.mp3` / `shake.mp3` / `open.mp3` in
+    `data/pokemon-agents/sfx/` win.
+  - Scenery (`scenes.js`): `https://www.vgmaps.com/Atlas/<GB-GBC|GBA>/<file>`
+    (the file name URL-encoded), downloaded when a scene is first shown,
+    then `magick map.png -crop <band> +repage -filter point -resize 200% -modulate 100,85 ( +clone -flop ) +append -write mpr:band +delete -size 3840x<2h> tile:mpr:band out.png`.
+    The bands (`WxH+X+Y`) avoid the maps' legends and markers; they are
+    listed in `GAMES` at the top of `scenes.js`.
 - **Programs it runs**: `curl`, `magick` (or ImageMagick 6's
   `convert` / `identify` / `mogrify`), `ffmpeg`, `mv`.
 
 ## Watch out
 
-- **Network and programs**: the mod downloads from raw.githubusercontent.com
-  and runs `curl` and ImageMagick. It writes only under
+- **Network and programs**: the mod downloads from raw.githubusercontent.com,
+  media.githubusercontent.com, play.pokemonshowdown.com and vgmaps.com,
+  and runs `curl`, ImageMagick and ffmpeg. It writes only under
   `~/.config/herdr-app/data/pokemon-agents/`. Say so before installing.
 - Don't draw an image before its file exists: render the Poké Ball until
   `loadSprite` resolves, so a missing file is never cached as broken.
@@ -169,6 +216,14 @@ agent needs you.
   through shared state only. The list reads the strip's picks
   (`"pokemon-agents".panes`), so without the strip it shows program icons.
 - The sounds play only while the strip is in the layout.
+- `.bg()` takes colors, not `Background.linear_gradient(...)`: passing one
+  fails the render ("unsupported argument type"). Fade with a few stacked
+  divs of falling opacity instead.
+- VGMaps' Gold/Silver, Crystal and Yellow maps carry a legend and markers:
+  crop inside the map and clear of them. A band that ends on the map's
+  edge column shows a dark seam where it repeats; trim a few pixels.
+- Scene files are named with a version (`<game>-<n>-v2.png`): bump
+  `VERSION` in `scenes.js` when a crop changes, or the old picture stays.
 
 ## Done when
 
@@ -189,3 +244,9 @@ agent needs you.
   agent starts working, waits on you or finishes.
 - An agent that starts waiting on you makes its Pokemon cry once; one that
   finishes in a tab you aren't looking at chirps once.
+- A new agent's Pokemon drops in a Poké Ball, wobbles with clicks, and pops
+  out with its cry.
+- A route shows behind the strip within a few seconds, labelled in the
+  corner, with every Pokemon and tag still easy to read. The picker's Scene
+  row switches to each game and to Off, and Shuffle moves on after 20
+  minutes.
