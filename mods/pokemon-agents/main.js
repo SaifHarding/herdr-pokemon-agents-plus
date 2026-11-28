@@ -5,7 +5,8 @@
 // not for the ones already running when Herdr starts).
 // All cries are softened (sprites.js): the games' are loud and some are startling.
 // Click one to go to its agent; right-click to choose which of the first 151 it is, and which cries
-// they all use: Let's Go (default) or Showdown (shared "pokemon-agents.cries"), and the scenery
+// they all use: Let's Go (default), Showdown (shared "pokemon-agents.cries") or Off (shared
+// "pokemon-agents.cries-off": no cries, chirps or ball sounds; Herdr's usual blocked/done sounds instead), and the scenery
 // behind the strip: a route from one of the games, Red/Blue to Emerald (scenes.js; shared
 // "pokemon-agents.scene": "shuffle" by default, a game id, or "off"), dimmed so the Pokémon stand out.
 // When an agent starts waiting on you (blocked), its Pokémon cries; when it finishes while you weren't
@@ -29,6 +30,12 @@ const SPEED = { working: 70, idle: 32 }; // px per second
 const SLEEP_AFTER = 3 * 60 * 1000; // idle this long: fall asleep
 const CRY_KEY = "pokemon-agents.cries"; // shared: which cry set every Pokémon uses
 const crySet = () => crySetOf(shared(CRY_KEY));
+const CRIES_OFF_KEY = "pokemon-agents.cries-off"; // shared: true silences every cry, chirp and ball sound (the set is kept)
+const criesOff = () => shared(CRIES_OFF_KEY) === true;
+// With cries off, Herdr's own alert sounds stand in for them (copied out of the app, since settings.json
+// points Herdr's "done" and "blocked" at silent.mp3). Settings > Alerts switching sounds off still wins.
+const HERDR_SOUND = { blocked: "mods/pokemon-agents/herdr-blocked.mp3", done: "mods/pokemon-agents/herdr-done.mp3" };
+const herdrSoundsOn = () => settings()?.sounds?.enabled !== false;
 const SCENE_KEY = "pokemon-agents.scene"; // shared: which scenery is behind the strip
 const sceneChoice = () => sceneChoiceOf(shared(SCENE_KEY));
 const SCENE_DIM = 0.5; // how much of the theme's chrome lies over the scene, so the Pokémon stand out
@@ -287,7 +294,8 @@ export default class PokemonAgents extends View {
       this.seen[a.address] = a.status;
       if (was === undefined || was === a.status || (a.status !== "blocked" && a.status !== "done")) continue;
       const sound = this.cries[`${set}:${ids[a.address]}`];
-      const path = a.status === "blocked" ? sound?.cry : sound?.chirp;
+      const path = criesOff() ? (herdrSoundsOn() ? HERDR_SOUND[a.status] : null)
+        : a.status === "blocked" ? sound?.cry : sound?.chirp;
       if (path && now - this.cried >= CRY_GAP) {
         playSound(path);
         this.cried = now;
@@ -382,10 +390,10 @@ export default class PokemonAgents extends View {
     if (!e.pop && now - e.at >= ENTER.drop + ENTER.wobble && rest && this.sprites[id]?.walkR) {
       e.pop = now;
       if (e.sounds) {
-        if (this.sfx.open) playSound(this.sfx.open);
+        if (this.sfx.open && !criesOff()) playSound(this.sfx.open);
         cx.timer.after(this.sfx.open ? CRY_AFTER_OPEN : 0, () => {
           const path = this.cries[`${crySet()}:${id}`]?.cry;
-          if (path && Date.now() - this.cried >= CRY_GAP) { playSound(path); this.cried = Date.now(); }
+          if (path && !criesOff() && Date.now() - this.cried >= CRY_GAP) { playSound(path); this.cried = Date.now(); }
         });
       }
     }
@@ -397,7 +405,7 @@ export default class PokemonAgents extends View {
     }
     if (stage === e.stage) return false;
     e.stage = stage;
-    if (stage === "drop" && e.sounds && this.sfx.throw) playSound(this.sfx.throw);
+    if (stage === "drop" && e.sounds && this.sfx.throw && !criesOff()) playSound(this.sfx.throw);
     if (stage === "wobble") this.rock(e, cx);
     if (stage === "drop" || stage === "pop") {
       e.seed = stage;
@@ -413,7 +421,7 @@ export default class PokemonAgents extends View {
       const { i, left } = wobbleAt(Date.now() - e.at - ENTER.drop);
       if (i !== e.frame) {
         e.frame = i;
-        if (ROCKS.has(i) && e.sounds && this.sfx.shake) playSound(this.sfx.shake);
+        if (ROCKS.has(i) && e.sounds && this.sfx.shake && !criesOff()) playSound(this.sfx.shake);
         cx.notify();
       }
       cx.timer.after(Math.max(16, Math.ceil(left)), step);
@@ -696,6 +704,8 @@ export default class PokemonAgents extends View {
 
   // Switches every Pokémon's cries and plays the agent's Pokémon in the new set, as a preview.
   setCries(set, cx) {
+    if (set === "off") { setShared(CRIES_OFF_KEY, true); this.previewing = null; cx.notify(); return; }
+    setShared(CRIES_OFF_KEY, false);
     setShared(CRY_KEY, set);
     this.previewing = set;
     cx.notify();
@@ -710,11 +720,13 @@ export default class PokemonAgents extends View {
   }
 
   cryToggle(t, cx) {
-    const on = crySet();
+    const off = criesOff();
+    const on = off ? "off" : crySet();
+    const opts = [...CRY_SETS, { id: "off", label: "Off" }];
     return h_flex().items_center().gap(10).flex_none()
       .child(div().text_size(11.5).text_color(t.muted).child("Cries"))
       .child(h_flex().p(2).gap(2).rounded(8).bg(t.background).border_1().border_color(t.border)
-        .children(CRY_SETS.map((s) => div()
+        .children(opts.map((s) => div()
           .id(`cries-${s.id}`)
           .px(10).h(24).flex().items_center().rounded(6).text_size(11.5).cursor_pointer()
           .bg(s.id === on ? t.selected : "#00000000")
@@ -723,7 +735,8 @@ export default class PokemonAgents extends View {
           .on_click((_e, cx) => this.setCries(s.id, cx))
           .child(s.label))))
       .child(div().text_size(11).text_color(t.dim).child(
-        this.previewing ? "Fetching the cry…"
+        off ? "Herdr's usual alert sounds instead"
+          : this.previewing ? "Fetching the cry…"
           : this.cryFailed === on ? "Couldn't fetch that cry here"
           : "for every Pokémon · plays a preview"));
   }

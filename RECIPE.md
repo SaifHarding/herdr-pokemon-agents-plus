@@ -51,7 +51,7 @@ agent needs you.
   "Install ImageMagick (magick) to see the Pokemon".
 - **The picker** (dialog, 640×620): title "Choose a Pokemon" (15 px
   semibold), a line "for <tag> · now <Pokemon>", a **Cries** row (a
-  segmented toggle, Let's Go | Showdown, and a hint), a **Scene** row
+  segmented toggle, Let's Go | Showdown | Off, and a hint), a **Scene** row
   (wrapping chips: Shuffle, Red/Blue, Yellow, Gold/Silver, Crystal,
   Ruby/Sapphire, FireRed/LeafGreen, Emerald, Off; the chosen one `selected`
   with a `border`), a search input with an
@@ -115,7 +115,13 @@ agent needs you.
   for every copy at once.
 - **Cries**: shared `"pokemon-agents.cries"`, `"letsgo"` (default) or
   `"showdown"`; a Cries chip sets it and plays the agent's Pokemon in that
-  set as a preview.
+  set as a preview. **Off** sets shared `"pokemon-agents.cries-off"` to
+  `true` (the set is kept, and picking a set turns it back to `false`):
+  no cries, chirps or Poké Ball sounds; instead, on the same changes and
+  with the same 1.5 s gap, `blocked` plays `mods/pokemon-agents/herdr-blocked.mp3`
+  and `done` plays `mods/pokemon-agents/herdr-done.mp3`, Herdr's own two
+  alert sounds copied out of the app (since `settings.json` points Herdr's at
+  `silent.mp3`). Nothing plays when `settings().sounds.enabled` is `false`.
 - **New agents** get a Pokemon from a hash of their pane id, skipping ones
   already on screen, and that pick is saved at once so it never shifts.
 - **Key** (optional, `keys.json`): `alt-shift-p` → `pokemon-agents.pick`

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.1 (2026-11-28)
+
+### New
+- Cries can be turned off. The picker's Cries row has a third choice, Off: no cries, chirps or
+  Poke Ball sounds. Herdr's usual blocked and done sounds play in their place (copies of Herdr's
+  own, `herdr-blocked.mp3` and `herdr-done.mp3`), so you still hear when an agent needs you, unless
+  sounds are off in Herdr's Settings > Alerts. Picking Let's Go or Showdown turns cries back on.
+
 ## v0.3.0 (2026-11-11)
 
 ### New

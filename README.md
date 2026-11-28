@@ -18,7 +18,9 @@ choose which Pokemon it is. On top of that:
 - **Cries.** When an agent needs you, its Pokemon cries. When one finishes while you're looking
   elsewhere, you hear a softer, higher chirp of the same cry. You soon learn who's calling.
   Pikachu and Eevee use their voiced cries ("Pika!", "Vee!") rather than the original 1996 ones.
-  Right-click a Pokemon to switch every cry between Let's Go's (the default) and Showdown's.
+  Right-click a Pokemon to switch every cry between Let's Go's (the default) and Showdown's, or
+  turn them Off: no cries, chirps or Poke Ball sounds, and Herdr's usual blocked and done sounds
+  play instead.
 - **Poke Ball entrances.** A new agent's Pokemon drops in inside a Poke Ball, wobbles, and pops
   out, with the games' throw, shake and open sounds.
 - **Scenery.** Behind the strip runs a route from one of the games, from Red/Blue to Emerald
@@ -95,6 +97,8 @@ listens. A layout with just the sidebar list shows the faces but stays quiet.
   [Pokemon Showdown](https://pokemonshowdown.com)'s audio files.
 - Scenery: route maps from [VGMaps](https://www.vgmaps.com), by their mappers (the Gold/Silver,
   Crystal and Yellow maps are Daniel Chaviers'). The mod cuts a band from each.
+- Herdr's blocked and done sounds (`herdr-blocked.mp3`, `herdr-done.mp3`, played when cries are
+  Off): copied from [Herdr](https://herdr.dev), under Apache 2.0.
 - Poke Ball sounds: Pokemon Essentials' effects, via
   [pokemon-southern-cross](https://github.com/gabebartolo-spec/pokemon-southern-cross) and
   [Pokemon-Godot-Essentials](https://github.com/Kurokamori/Pokemon-Godot-Essentials).
