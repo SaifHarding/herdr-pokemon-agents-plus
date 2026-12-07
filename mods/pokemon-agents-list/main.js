@@ -91,7 +91,7 @@ const hasPortrait = (a) => {
 function pokemon(a) {
   if (!a?.pane) return null;
   const id = shared("pokemon-agents")?.panes?.[a.pane];
-  if (!(id >= 1 && id <= 151)) return null;
+  if (!(id >= 1 && id <= 1025)) return null;
   const have = shared("pokemon-agents.portraits")?.[id];
   if (Array.isArray(have) && have.length) {
     const want = FACE[a.status] ?? "Normal";

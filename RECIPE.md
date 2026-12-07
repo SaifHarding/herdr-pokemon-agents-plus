@@ -4,7 +4,7 @@ Built on [mathieucroset](https://github.com/mathieucroset)'s
 [herdr-pokemon-agents](https://github.com/mathieucroset/herdr-pokemon-agents),
 whose strip, sprites and picker these are; this version adds the sidebar faces,
 the cries, Poké Ball entrances and scenery from the games. A strip along the bottom of the Herdr window where every agent
-is a pixel-art Pokemon from the first 151. Working agents walk back and forth,
+is a pixel-art Pokemon from any generation (#001 to #1025). Working agents walk back and forth,
 idle ones stroll and fall asleep after a while, a blocked agent stops and
 shows a pulsing "!", and a finished one shows a "✓". Click a Pokemon to jump
 to its agent; right-click it to choose which Pokemon it is. The sidebar's
@@ -55,7 +55,7 @@ agent needs you.
   (wrapping chips: Shuffle, Red/Blue, Yellow, Gold/Silver, Crystal,
   Ruby/Sapphire, FireRed/LeafGreen, Emerald, Off; the chosen one `selected`
   with a `border`), a search input with an
-  `accent` border, then a scrolling grid of all 151 in Pokédex order: 92×96
+  `accent` border, then a scrolling grid of every Pokemon shown (`AVAILABLE`) in Pokédex order: 92×96
   cells with the Gen VII menu icon (80×60), `#025` in `dim` and the name.
   The current pick has an `accent` border and `selected` background.
 
@@ -163,7 +163,8 @@ agent needs you.
     visible box with `-coalesce -background none -flatten -format %@ info:`
     and store sizes and boxes in `meta.json`, written last as the "done" mark.
   - Picker icons: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-vii/icons/<id>.png`,
-    all 151 in one `curl --parallel` call, then one `magick mogrify -scale 200%`.
+    #1 to #809 in one `curl --parallel` call, the later ones cut from Showdown's icon sheet, all
+    made in `icons/part` and moved in by one `magick mogrify -path icons -scale 200%`.
   - Portraits: `https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/<0025>/<Face>.png`
     (40×40) for Normal, Determined, Worried and Happy; a 404 means that face
     doesn't exist. `have.json` lists the ones fetched and marks it done. The
@@ -210,7 +211,8 @@ agent needs you.
   compute the current position (`from + (target − from) · progress`).
 - Herdr's `done` becomes `idle` as soon as the tab is seen, so the `✓` is
   short-lived on the shown tab.
-- Limits: 151 Pokemon; up to ~1 Pokemon per 128 px of width before they
+- Limits: the 1025 Pokemon up to Generation IX, less the ones PMDCollab has no walking sprite for
+  yet (`NO_SPRITE` in names.js); up to ~1 Pokemon per 128 px of width before they
   crowd (tags then hide). exec calls time out after 30 s; one sprite needs
   ~4 small downloads, and failures retry after a minute.
 - Tested on Linux with ImageMagick 7 and Herdr app 0.1.12; macOS and Windows
@@ -242,7 +244,7 @@ agent needs you.
 - An agent waiting for permission stops and shows a pulsing `!`, and its
   name tag stays visible next to a crowd.
 - Clicking a Pokemon shows its agent; right-clicking opens the picker with
-  151 icons; searching "pika" leaves Pikachu, Enter or a click picks it, and
+  every icon; searching "pika" leaves Pikachu, Enter or a click picks it, and
   the strip shows the new Pokemon. After restarting Herdr it is still there.
 - `alt-shift-p` (with the `keys.json` snippet) opens the picker for the
   focused agent.
