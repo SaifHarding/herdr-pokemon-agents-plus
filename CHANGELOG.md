@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### New
+- Every generation: Pokemon #001 to #1025, not just the first 151. New agents get any of them;
+  the 51 PMDCollab has no walking sprite for yet are left out (`NO_SPRITE` in names.js). The
+  picker searches by name (accents optional), number, or generation (`gen 4`, `g9`).
+- Menu icons past #809, which PokeAPI doesn't have, are cut from Pokemon Showdown's icon sheet
+  (needs ImageMagick). Icons are made in a scratch folder and moved in finished, one run at a
+  time, and a failed download is retried instead of losing the whole set.
+
+### Changed
+- Sprite size follows the Pokemon's real height (PokeAPI): doubled, as before, unless that
+  makes it taller than its size allows (56px under 60cm, 64px under a metre, 92px otherwise), then
+  drawn 1:1. Before, any sheet with a frame over 64px was drawn 1:1, so Wailord came out smaller
+  than Pikachu. The first 151 keep their size except the legendary birds, which now double.
+- A Pokemon with no portraits is remembered, instead of being asked for again every minute.
+
 ## v0.3.1 (2026-11-28)
 
 ### New
