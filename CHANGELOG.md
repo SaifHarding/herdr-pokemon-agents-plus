@@ -15,6 +15,9 @@
   makes it taller than its size allows (56px under 60cm, 64px under a metre, 92px otherwise), then
   drawn 1:1. Before, any sheet with a frame over 64px was drawn 1:1, so Wailord came out smaller
   than Pikachu. The first 151 keep their size except the legendary birds, which now double.
+- Sprites are made at the screen's pixels: with Herdr zoomed (120%, say) a 2x GIF was resampled
+  and came out soft. They are blown up with nearest neighbour to scale x zoom, drawn on whole
+  screen pixels, and remade when the zoom changes.
 - A Pokemon with no portraits is remembered, instead of being asked for again every minute.
 
 ## v0.3.1 (2026-11-28)
