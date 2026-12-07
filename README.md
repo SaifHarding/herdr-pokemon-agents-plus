@@ -7,7 +7,7 @@ scenery from the games behind the strip.
 
 ![Pokemon agents plus](preview.png)
 
-Every agent in [Herdr](https://herdr.dev) gets its own Pokemon from the first 151. They wander a
+Every agent in [Herdr](https://herdr.dev) gets its own Pokemon, from all nine generations (#001 to #1025). They wander a
 strip along the bottom of the window: working agents walk about, idle ones stroll and nod off, and
 one that needs you stops and calls for you. Click a Pokemon to jump to its agent, right-click to
 choose which Pokemon it is. On top of that:
@@ -74,7 +74,8 @@ Nothing Pokemon is in this repo. The first time a Pokemon turns up, the mod fetc
 into `~/.config/herdr-app/data/pokemon-agents/` and keeps it there:
 
 - walking sprites and portraits from PMDCollab's SpriteCollab, on raw.githubusercontent.com
-- menu icons from PokeAPI's sprites, on raw.githubusercontent.com
+- menu icons from PokeAPI's sprites, on raw.githubusercontent.com (up to #809), and Showdown's
+  icon sheet on play.pokemonshowdown.com for the later ones
 - cries: Let's Go's from PokeAPI's cries (raw.githubusercontent.com), Showdown's from
   play.pokemonshowdown.com
 - the Poke Ball, PokeAPI's item icon; its throw, shake and open sounds from two fan projects that
@@ -92,7 +93,9 @@ listens. A layout with just the sidebar list shows the faces but stays quiet.
   Mathieu Croset ([mathieucroset](https://github.com/mathieucroset)), under MIT.
 - Sprites and portraits: [PMD SpriteCollab](https://github.com/PMDCollab/SpriteCollab) by the
   PMDCollab artists, CC BY-NC 4.0 (each sprite's credits are in their repo).
-- Menu icons: [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+- Menu icons: [PokeAPI/sprites](https://github.com/PokeAPI/sprites) and
+  [Pokemon Showdown](https://pokemonshowdown.com)'s icon sheet.
+- Names and heights: [PokeAPI](https://github.com/PokeAPI/pokeapi)'s species data.
 - Cries: [PokeAPI/cries](https://github.com/PokeAPI/cries) and
   [Pokemon Showdown](https://pokemonshowdown.com)'s audio files.
 - Scenery: route maps from [VGMaps](https://www.vgmaps.com), by their mappers (the Gold/Silver,
